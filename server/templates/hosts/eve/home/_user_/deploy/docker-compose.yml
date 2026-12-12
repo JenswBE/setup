@@ -171,11 +171,6 @@ services:
       CREATE_ADMIN: "1"
       ADMIN_USERNAME: "#VAR: app_miniflux_admin_user :VAR#"
       ADMIN_PASSWORD: "#VAR: app_miniflux_admin_pass :VAR#"
-      OAUTH2_PROVIDER: "oidc"
-      OAUTH2_OIDC_DISCOVERY_ENDPOINT: "#VAR: app_miniflux_oidc_url :VAR#"
-      OAUTH2_CLIENT_ID: "#VAR: app_miniflux_oidc_client_id :VAR#"
-      OAUTH2_CLIENT_SECRET: "#VAR: app_miniflux_oidc_client_secret :VAR#"
-      OAUTH2_REDIRECT_URL: "https://feed.#VAR: general_domain_local :VAR#/oauth2/oidc/callback"
 
   miniflux-db:
     <<: [*defaults, *healthcheck-postgres]
@@ -511,55 +506,6 @@ services:
       TZ: "#VAR: general_timezone :VAR#"
 
   # =========================
-  # =          AUTH         =
-  # =========================
-  keycloak:
-    <<: *defaults
-    build: ./keycloak
-    container_name: keycloak
-    depends_on:
-      keycloak-db:
-        condition: service_healthy
-    networks:
-      - keycloak
-      - caddy-public
-    environment:
-      TZ: "#VAR: general_timezone :VAR#"
-      KC_DB_URL_HOST: keycloak-db
-      KC_DB_URL_DATABASE: keycloak
-      KC_DB_USERNAME: keycloak
-      KC_DB_PASSWORD: "#VAR: app_keycloak_db_pass :VAR#"
-      KC_DB_SCHEMA: public
-      KC_HOSTNAME: "auth.#VAR: general_domain_default :VAR#"
-      KC_HOSTNAME_STRICT: "false" # Hostnames validated by Caddy
-      KC_PROXY_HEADERS: xforwarded
-      KC_HTTP_ENABLED: "true"
-      # Only for initial setup
-      # KEYCLOAK_ADMIN: admin
-      # KEYCLOAK_ADMIN_PASSWORD: change_me
-    deploy:
-      resources:
-        limits:
-          cpus: "2"
-          memory: 4G
-
-  keycloak-db:
-    <<: [*defaults, *healthcheck-postgres]
-    # https://www.keycloak.org/server/db
-    image: docker.io/library/postgres:16-alpine
-    container_name: keycloak-db
-    networks:
-      - keycloak
-    volumes:
-      - "#VAR: general_path_appdata :VAR#/keycloak/postgres/data:/var/lib/postgresql/data"
-      - keycloak-db-dump:/backup
-    environment:
-      TZ: "#VAR: general_timezone :VAR#"
-      POSTGRES_DB: keycloak
-      POSTGRES_USER: keycloak
-      POSTGRES_PASSWORD: "#VAR: app_keycloak_db_pass :VAR#"
-
-  # =========================
   # =      VAULTWARDEN      =
   # =========================
   vaultwarden:
@@ -856,8 +802,6 @@ services:
       - "bjoetiek-directus-db-dump:/mnt/source/bjoetiek_y/directus/dbdump:ro"
       # GoatCounter
       - "#VAR: general_path_appdata :VAR#/goatcounter/db:/mnt/source/goatcounter/db:ro"
-      # Keycloak
-      - "keycloak-db-dump:/mnt/source/keycloak/dbdump:ro"
       # Knowledge base
       - "#VAR: general_path_appdata :VAR#/silverbullet/silverbullet/data:/mnt/source/knowledge_base/silverbullet/data:ro"
       # Koffan
@@ -919,7 +863,6 @@ volumes:
   caddy-public-config:
   caddy-public-data:
   isa-output:
-  keycloak-db-dump:
   kristofcoenen-directus-db-dump:
   miniflux-db-dump:
   nc-calcardbackup:
@@ -947,9 +890,6 @@ networks:
 
   caddy-public:
     name: caddy-public
-
-  keycloak:
-    name: keycloak
 
   kristofcoenen-directus:
     name: kristofcoenen-directus

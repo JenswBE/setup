@@ -10,7 +10,6 @@ Services which are backed up:
   - `bjoetiek-directus` (Directus): Uploaded content
   - `bjoetiek-directus-db` (Postgres): DB data
   - `goatcounter` (GoatCounter): SQLite DB
-  - `keycloak-db` (Postgres): DB data
   - `koffan` (Koffan): SQLite DB
   - `kristofcoenen-directus` (Directus): Uploaded content
   - `kristofcoenen-directus-db` (Postgres): DB data
@@ -59,9 +58,6 @@ borgmatic_umount
 # Validate if backup contains recent site hits.
 # The accuracy of this check depens on the activity on your websites.
 sudo docker run --pull never --rm -v ${APPDATA_DIR:?}/borgmatic/borgmatic/restore:/backup alpine-sqlite sqlite3 --table /backup/goatcounter.sqlite3 'SELECT s.link_domain, max(h.hour) FROM hit_counts h JOIN sites s ON h.site_id = s.site_id GROUP BY s.link_domain;'
-
-# === keycloak-db: Postgres DB data ===
-validate_postgres keycloak dbdump/keycloak.pg_dump
 
 # === koffan: SQLite DB ===
 # Copy DB to restore point

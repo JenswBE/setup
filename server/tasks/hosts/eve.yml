@@ -22,7 +22,6 @@
     - borgmatic.timer
     - goatcounter-dump-db.timer
     - isa-rclone.timer
-    - keycloak-dump-db.timer
     - koffan-dump-db.timer
     - kristofcoenen-directus-dump-db.timer
     - miniflux-dump-db.timer

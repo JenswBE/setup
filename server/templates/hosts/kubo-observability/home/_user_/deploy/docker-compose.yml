@@ -122,22 +122,6 @@ services:
       GF_PATHS_PROVISIONING: "/provisioning"
       GF_SERVER_ROOT_URL: "https://grafana.#VAR:general_domain_local:VAR#"
       GF_AUTH_ANONYMOUS_ENABLED: "false"
-      GF_AUTH_BASIC_ENABLED: "false"
-      GF_AUTH_DISABLE_LOGIN_FORM: "true"
-      GF_AUTH_AUTO_LOGIN: "true"
-      GF_AUTH_GENERIC_OAUTH_ENABLED: "true"
-      GF_AUTH_GENERIC_OAUTH_NAME: Keycloak-OAuth
-      GF_AUTH_GENERIC_OAUTH_ALLOW_SIGN_UP: "true"
-      GF_AUTH_GENERIC_OAUTH_CLIENT_ID: "#VAR:app_grafana_oauth2_client_id:VAR#"
-      GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET: "#VAR:app_grafana_oauth2_client_secret:VAR#"
-      GF_AUTH_GENERIC_OAUTH_SCOPES: openid email profile offline_access roles
-      GF_AUTH_GENERIC_OAUTH_EMAIL_ATTRIBUTE_PATH: email
-      GF_AUTH_GENERIC_OAUTH_LOGIN_ATTRIBUTE_PATH: username
-      GF_AUTH_GENERIC_OAUTH_NAME_ATTRIBUTE_PATH: full_name
-      GF_AUTH_GENERIC_OAUTH_AUTH_URL: "#VAR:app_grafana_oauth2_base_url:VAR#/protocol/openid-connect/auth"
-      GF_AUTH_GENERIC_OAUTH_TOKEN_URL: "#VAR:app_grafana_oauth2_base_url:VAR#/protocol/openid-connect/token"
-      GF_AUTH_GENERIC_OAUTH_API_URL: "#VAR:app_grafana_oauth2_base_url:VAR#/protocol/openid-connect/userinfo"
-      GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: "contains(roles[*], 'admin') && 'Admin' || contains(roles[*], 'editor') && 'Editor' || 'Viewer'"
       GF_SMTP_ENABLED: "true"
       GF_SMTP_HOST: "#VAR:mailjet_host:VAR#:#VAR:mailjet_port_starttls:VAR#"
       GF_SMTP_USER: "#VAR:mailjet_username:VAR#"

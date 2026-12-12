@@ -9,10 +9,6 @@ import ./configs/shared_snippets.txt
 http:// {
 }
 
-"auth.#VAR: general_domain_default :VAR#" {
-	import default_public_reverse_proxy "http://keycloak:8080"
-}
-
 "beheer.#VAR: general_domain_bjoetiek :VAR#" {
 	import default_public_reverse_proxy "http://bjoetiek-directus:8055"
 }

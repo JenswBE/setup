@@ -38,14 +38,6 @@ http:
 ```
 4. Restart HA
 
-### Keycloak
-
-```bash
-# Create initial admin user
-docker exec keycloak /opt/jboss/keycloak/bin/add-user-keycloak.sh -u <USERNAME> -p <PASSWORD>
-docker restart keycloak
-```
-
 ### Nextcloud
 
 ```bash
