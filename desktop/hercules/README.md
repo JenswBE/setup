@@ -16,7 +16,7 @@ nano .ssh/authorized_keys # Set authorized keys
 #    - localsend: Easily send files and snippets
 #    - paru: AUR helper
 #    - rocm-smi-lib: Requirement to print GPU stats in btop
-sudo pacman -S --noconfirm --needed localsend paru rocm-smi-lib
+sudo pacman -S --noconfirm --needed flatpak localsend paru rocm-smi-lib
 
 # => Enable automatic login (required by Sunshine)
 sudo mkdir -p /etc/plasmalogin.conf.d
@@ -68,6 +68,8 @@ sudo limine-mkinitcpio
 
 # => Install gaming related packages
 sudo pacman -S --noconfirm --needed cachyos-gaming-meta cachyos-gaming-applications
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub com.usebottles.bottles
 
 # => Setup remote gaming
 # Based on https://github.com/TheBrigandier/cachyos-sunshine-virt-display
@@ -102,6 +104,10 @@ hf_dl hf://bartowski/NousResearch_Hermes-4-14B-GGUF/NousResearch_Hermes-4-14B-Q5
 hf_dl hf://bartowski/NousResearch_Hermes-4-14B-GGUF/NousResearch_Hermes-4-14B-Q5_K_L.gguf
 # Run example
 llama-b11669/llama-server --host 0.0.0.0 --port 8080 --models-dir ~/AI/models --models-max 1 --metrics --slots --parallel 1 --n-gpu-layers all --ctx-size 262144 --context-shift --flash-attn on
+# Install Unsloth
+curl -fsSL https://unsloth.ai/install.sh | sh
+# Start Unsloth Studio
+unsloth studio
 ```
 
 ### Configure OpenCode
