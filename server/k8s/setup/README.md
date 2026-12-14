@@ -68,10 +68,25 @@ cilium connectivity test --cleanup
 
 ## Finish setup on local machine
 
-These instructions assume:
+These instructions assume `kubectl` and `helm` are installed locally.
 
-- These tools are installed locally: kubectl, helm
-- You have a kubeconfig file for above cluster
+1. Get and merge the kubeconfig file
+
+```bash
+K8S_HOST=kubo-k8s
+mkdir -p ~/.kube/configs
+ssh ${K8S_HOST:?} -T "cat ~/.kube/config" | yq "
+  .clusters[].name = \"${K8S_HOST:?}\" |
+  .users[].name = \"${K8S_HOST:?}\" |
+  .contexts[].name = \"${K8S_HOST:?}\" |
+  .contexts[].context.cluster = \"${K8S_HOST:?}\" |
+  .contexts[].context.user = \"${K8S_HOST:?}\"
+" > ~/.kube/configs/${K8S_HOST:?}
+bash -c 'export KUBECONFIG=$(echo ~/.kube/configs/* | tr " " ":"); kubectl config view --flatten > ~/.kube/config'
+kubectl config use-context ${K8S_HOST:?}
+```
+
+2. Setup ArgoCD
 
 ```bash
 # Install ArgoCD
@@ -87,7 +102,8 @@ argocd app create root-public \
     --dest-server https://kubernetes.default.svc \
     --repo https://github.com/JenswBE/setup.git \
     --path server/k8s/gitops/root-public \
-    --revision main
+    --revision main \
+    --set-string clusterName=${K8S_HOST:?}
 argocd app sync root-public --core
 ```
 

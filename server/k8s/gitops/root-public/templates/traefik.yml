@@ -1,3 +1,4 @@
+{{- $clusterName := required "clusterName must be set, e.g. --set-string clusterName=<cluster>" .Values.clusterName -}}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -41,19 +42,19 @@ spec:
                 - name: tls-jensw-eu
             web-host:
               port: 8000
-              hostname: "*.fiona-k8s.jensw.eu"
+              hostname: "*.{{ $clusterName }}.jensw.eu"
               protocol: HTTP
               namespacePolicy:
                 from: All
             websecure-host:
               port: 8443
-              hostname: "*.fiona-k8s.jensw.eu"
+              hostname: "*.{{ $clusterName }}.jensw.eu"
               protocol: HTTPS
               namespacePolicy:
                 from: All
               mode: Terminate
               certificateRefs:
-                - name: tls-fiona-k8s-jensw-eu
+                - name: tls-{{ $clusterName }}-jensw-eu
         api:
           insecure: true
   syncPolicy:
