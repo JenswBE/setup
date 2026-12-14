@@ -1,6 +1,8 @@
 jwba_base_packages:
   - bash-completion
   - btop # htop replacement
+  - btrfs-progs
+  - console-data # Contains keymaps and fonts
   - curl
   - ethtool
   - git
@@ -10,8 +12,6 @@ jwba_base_packages:
   - rsync
   - tmux
   - vim
-  - btrfs-progs
-  - console-data # Contains keymaps and fonts
 
 # smtp-cli
 jwba_from_name: "{{ inventory_hostname }}"

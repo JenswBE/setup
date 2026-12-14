@@ -5,19 +5,6 @@
       community.general.timezone:
         name: "{{ general_timezone }}"
 
-    - name: Create opt directories
-      ansible.builtin.file:
-        path: "/opt/{{ item.key }}"
-        state: directory
-        owner: "root"
-        group: "root"
-        mode: "{{ item.value }}"
-      loop: "{{ dirs | dict2items }}"
-      vars:
-        dirs:
-          appdata: "711"
-          bin: "755"
-
     - name: Limit log size to 100MB
       ansible.builtin.lineinfile:
         path: /etc/systemd/journald.conf

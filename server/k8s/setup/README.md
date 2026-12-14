@@ -6,15 +6,23 @@
 
 ## Base setup on cluster node
 
+1. Cluster node: Ensure system is up-to-date
+
 ```bash
-# Ensure system is up-to-date
 sudo apt-get update
 sudo apt-get dist-upgrade -y
 sudo reboot
+```
 
-# Install requirements
-sudo apt install -y curl yq
+2. Local machine: Setup basics
 
+```bash
+ansible-playbook k8s_host.yml --limit kubo-k8s
+```
+
+3. Cluster node
+
+```bash
 # Install kubectl (optional, "k0s kubectl" also works)
 sudo curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 
@@ -23,8 +31,9 @@ curl -sSLf https://get.k0s.sh | sudo sh
 
 # Generate k0s config
 k0s config create \
-  | yq '.spec.network.provider = "custom"' \
+  | yq ".spec.api.sans = [\"${HOSTNAME:?}.jensw.eu\"]" \
   | yq '.spec.network.kubeProxy.disabled = true' \
+  | yq '.spec.network.provider = "custom"' \
   > k0s.yaml
 
 # Install k0s

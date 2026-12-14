@@ -6,9 +6,6 @@ hostnames:
     fiona:
       fqdn: "fiona.{{ general_domain_local }}"
       ipv6: false
-    fiona_private:
-      fqdn: "fiona-private.{{ general_domain_local }}"
-      ipv6: false
     kubo:
       fqdn: "kubo.{{ general_domain_local }}"
       ipv6: false
@@ -34,9 +31,6 @@ hostnames:
       ipv6: true
 
   virbr_nointernet:
-    fiona_private:
-      fqdn: "fiona-private.virbr-nointernet.{{ general_domain_local }}"
-      ipv6: false
     kubo_download:
       fqdn: "kubo-download.virbr-nointernet.{{ general_domain_local }}"
       ipv6: false

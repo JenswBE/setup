@@ -1,0 +1,9 @@
+- name: Basic setup
+  become: true
+  block:
+    - name: Install dependencies
+      ansible.builtin.apt:
+        name:
+          - yq
+        state: present
+        update_cache: true

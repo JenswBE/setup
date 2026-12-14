@@ -1,0 +1,7 @@
+argument_specs:
+  main:
+    short_description: Additional K8S configuration
+    options: {}
+      # === REQUIRED ===
+
+      # === OPTIONAL ===

@@ -1,0 +1,45 @@
+- name: Init
+  hosts: k8s_host
+  vars:
+    playbook_supported_distros:
+      - Debian
+
+  pre_tasks:
+    - name: Include init tasks
+      ansible.builtin.include_tasks: "tasks/init.yml"
+      tags: ["always"]
+
+  roles:
+    - role: jenswbe.basics
+      tags: ["basics"]
+
+    - role: jenswbe.automatic_updates
+      tags: ["automatic_updates"]
+
+- name: Setup Homelab
+  hosts: k8s_host:&homelab
+  gather_facts: false
+  roles:
+    - role: jenswbe.network_config
+      tags: ["network_config"]
+
+    - role: jenswbe.powersavings
+      tags: ["powersavings"]
+
+- name: Setup VPS
+  hosts: k8s_host:&vps
+  gather_facts: false
+  roles:
+    - role: jenswbe.wireguard # Docker requires Wireguard for GELF logging transport
+      tags: ["wireguard"]
+
+- name: Setup other roles and tasks
+  hosts: k8s_host
+  gather_facts: false
+  roles:
+    - role: geerlingguy.security
+      become: true
+      tags: ["gsecurity"]
+
+    - role: jenswbe.k8s_host
+      tags: ["k8s", "k8s_host"]

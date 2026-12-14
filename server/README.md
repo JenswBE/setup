@@ -16,7 +16,7 @@
      - Amount of volume group: 50%
    - VM
      1. At boot menu of installer => Advanced options => Graphical automated install
-     2. Provide URL to preseed file
+     2. Provide URL to preseed file (e.g. `cd setup-private/server && python3 -m http.server` from local machine)
      3. Wait for the install to finish
      4. Set CPU cores to 4
      5. After restarting the VM, update the password and authorize SSH keys
@@ -56,7 +56,7 @@ Next, run following steps:
 # Set authorized SSH keys
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
-vi ~/.ssh/authorized_keys
+nano ~/.ssh/authorized_keys
 
 # Update system
 sudo apt-get update
@@ -93,6 +93,7 @@ ansible-playbook docker_host.yml --tags docker --limit <HOSTNAME>
 ## Special purpose VM's
 
 - Home Assistant: https://www.home-assistant.io/installation/alternative/
+- TrueNAS: https://www.truenas.com/docs/scale/25.10/gettingstarted/install/
 
 ## Service specific configuration
 
