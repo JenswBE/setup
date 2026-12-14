@@ -68,7 +68,7 @@ cilium connectivity test --cleanup
 
 ## Finish setup on local machine
 
-These instructions assume `kubectl` and `helm` are installed locally.
+These instructions assume `kubectl`, `helm` and `argocd` CLI tools are installed locally.
 
 1. Get and merge the kubeconfig file
 
@@ -91,8 +91,8 @@ kubectl config use-context ${K8S_HOST:?}
 ```bash
 # Install ArgoCD
 helm repo add argo https://argoproj.github.io/argo-helm
-helm install argocd argo/argo-cd -f values/argocd-public.yml --create-namespace -n argo
-kubectl -n argo get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
+helm install argocd argo/argo-cd -f values/argocd-public.yml --set-string "global.domain=argocd.${K8S_HOST:?}.jensw.eu" --create-namespace -n argo
+kubectl -n argo get secret argocd-initial-admin-secret -o jsonpath="{.data}" | jq 'map_values(@base64d)'
 
 # Configure public app-of-apps
 kubectl config set-context --current --namespace=argo
@@ -103,7 +103,7 @@ argocd app create root-public \
     --repo https://github.com/JenswBE/setup.git \
     --path server/k8s/gitops/root-public \
     --revision main \
-    --set-string clusterName=${K8S_HOST:?}
+    --helm-set clusterName=${K8S_HOST:?}
 argocd app sync root-public --core
 ```
 

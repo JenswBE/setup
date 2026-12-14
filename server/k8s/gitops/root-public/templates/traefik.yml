@@ -1,4 +1,4 @@
-{{- $clusterName := required "clusterName must be set, e.g. --set-string clusterName=<cluster>" .Values.clusterName -}}
+{{- $clusterName := required "clusterName must be set, e.g. --helm-set clusterName=<cluster>" .Values.clusterName -}}
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
