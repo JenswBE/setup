@@ -29,6 +29,11 @@
     - role: jenswbe.firewall
       tags: ["firewall"]
 
+    - role: jenswbe.observability
+      tags: ["observability", "logging", "monitoring"]
+      vars:
+        jwob_with_docker: false
+
   tasks:
     - name: Include host specific tasks
       ansible.builtin.include_tasks: "tasks/hosts/{{ inventory_hostname }}.yml"
