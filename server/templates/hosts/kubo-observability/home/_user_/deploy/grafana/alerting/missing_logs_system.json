@@ -132,5 +132,11 @@
         //BLOCK: endfor :BLOCK//
       ]
     }
+  ],
+  "deleteRules": [
+    {
+      "orgId": 1,
+      "uid": "ar_missing_logs_fiona_private"
+    }
   ]
 }
