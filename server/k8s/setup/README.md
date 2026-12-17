@@ -109,5 +109,5 @@ argocd app sync root-public --core
 
 ## Based on
 
-- https://docs.k0sproject.io/v0.11.0/install/
+- https://docs.k0sproject.io/stable/install/
 - https://docs.cilium.io/en/latest/installation/k0s/

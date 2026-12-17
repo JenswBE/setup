@@ -18,8 +18,9 @@
      1. At boot menu of installer => Advanced options => Graphical automated install
      2. Provide URL to preseed file (e.g. `cd setup-private/server && python3 -m http.server` from local machine)
      3. Wait for the install to finish
-     4. Set CPU cores to 4
-     5. After restarting the VM, update the password and authorize SSH keys
+     4. Use `Force shutdown` as the VM might not reboot automatically after installation. Also, manually remove the cdrom device in this case.
+     5. Set CPU cores to 4
+     6. After restarting the VM, update the password and authorize SSH keys
 
 ### VM clone
 
