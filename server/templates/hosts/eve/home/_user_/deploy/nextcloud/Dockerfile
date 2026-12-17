@@ -1,3 +1,3 @@
-FROM docker.io/library/nextcloud:35.0.4@sha256:44580008a8e335bcaff0d0c4342e011389576b84c8593d01c1f335c158520447
+FROM docker.io/library/nextcloud:35.0.4@sha256:af19c135547141b58b55a9e31b5212d8d6c25124f3cc7914b2c2c6447cd2ea72
 
 RUN echo "memory_limit=7G" >/usr/local/etc/php/conf.d/zzz-custom.ini
