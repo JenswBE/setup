@@ -3,6 +3,8 @@
     state: directory
     path: "{{ pool_path }}"
     mode: "0711"
+    owner: libvirt-qemu
+    group: libvirt-qemu
 
 - name: "Undefine storage pool (if exists) - {{ pool_name }}"
   community.libvirt.virt_pool:
