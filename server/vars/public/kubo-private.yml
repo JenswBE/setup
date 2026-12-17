@@ -1,6 +1,5 @@
 # Docker
 docker_restart_changed_services:
-  - blocky
   - github-backup
   - nginx
 

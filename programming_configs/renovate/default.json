@@ -10,6 +10,20 @@
       "\\.(go)?html?$"
     ]
   },
+  "customManagers": [
+    {
+      // Pinned images with a trailing "# <tag>" comment: update tag and digest together
+      "customType": "regex",
+      "description": "Update tag in comment together with pinned image digest",
+      "managerFilePatterns": [
+        "/(^|/)docker-compose[^/]*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "image:\\s*(?<depName>[^\\s@]+)@(?<currentDigest>sha256:[a-f0-9]+)\\s+#\\s*(?<currentValue>[^\\s]+)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "matchDatasources": [
