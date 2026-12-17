@@ -9,17 +9,6 @@ x-defaults: &defaults
   # Putting the anchor in this file ensures it's a valid YAML file for Renovate Bot
   #VAR: lookup('ansible.builtin.file', 'files/docker-compose-defaults.yml',) | indent(width=2) :VAR#
 
-x-healthcheck-mongo: &healthcheck-mongo
-  healthcheck:
-    test:
-      [
-        "CMD-SHELL",
-        "mongosh --quiet localhost --eval 'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)'",
-      ]
-    interval: 30s
-    timeout: 10s
-    retries: 5
-
 #################################################################
 #                            SERVICES                           #
 #################################################################
@@ -57,42 +46,6 @@ services:
       - caddy-data:/data
     environment:
       TZ: "#VAR: general_timezone :VAR#"
-
-  # ==========================
-  # =      DNS - BLOCKY      =
-  # ==========================
-  blocky:
-    <<: *defaults
-    image: ghcr.io/0xerr0r/blocky:latest
-    container_name: blocky
-    user: "#VAR: ansible_facts['real_user_id'] :VAR#:#VAR: ansible_facts['real_group_id'] :VAR#"
-    networks:
-      - caddy
-    ports:
-      - "127.0.0.1:53:53/tcp" # DNS TCP
-      - "127.0.0.1:53:53/udp" # DNS UDP
-      - "#VAR: hostnames.virbr_nointernet.kubo_private.ipv4 :VAR#:53:53/tcp" # DNS TCP
-      - "#VAR: hostnames.virbr_nointernet.kubo_private.ipv4 :VAR#:53:53/udp" # DNS UDP
-      - "#VAR: hostnames.private.kubo_private.ipv4 :VAR#:53:53/tcp" # DNS TCP
-      - "#VAR: hostnames.private.kubo_private.ipv4 :VAR#:53:53/udp" # DNS UDP
-    volumes:
-      - ./blocky/config.txt:/app/config.yml:ro
-
-  # ===========================
-  # =   DMARC REPORT VIEWER   =
-  # ===========================
-  dmarc-report-viewer:
-    <<: *defaults
-    image: ghcr.io/cry-inc/dmarc-report-viewer:latest
-    container_name: dmarc-report-viewer
-    environment:
-      IMAP_HOST: "#VAR: app_dmarcreportviewer_imap_host :VAR#"
-      IMAP_USER: "#VAR: app_dmarcreportviewer_imap_user :VAR#"
-      IMAP_PASSWORD: "#VAR: app_dmarcreportviewer_imap_pass :VAR#"
-      HTTP_SERVER_USER: "#VAR: app_dmarcreportviewer_http_user :VAR#"
-      HTTP_SERVER_PASSWORD: "#VAR: app_dmarcreportviewer_http_pass :VAR#"
-    networks:
-      - caddy
 
   # =========================
   # =         BACKUP        =
