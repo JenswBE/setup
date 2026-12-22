@@ -107,6 +107,8 @@ argocd app create root-public \
 argocd app sync root-public --core
 ```
 
+3. Configure a global webhook in Forgejo pointing to `https://ARGOCD_HOST/api/webhook` (See [ArgoCD webhook docs](https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/) for more info).
+
 ## Based on
 
 - https://docs.k0sproject.io/stable/install/
