@@ -108,6 +108,18 @@ llama-b11669/llama-server --host 0.0.0.0 --port 8080 --models-dir ~/AI/models --
 curl -fsSL https://unsloth.ai/install.sh | sh
 # Start Unsloth Studio
 unsloth studio
+# Setup Radiance
+# Based on:
+#   - https://radiance.stilldeadco.de
+#   - https://git.radiance.stilldeadco.de/radiance/radiance-ro
+docker pull docker.io/stilldeadcode/radiance
+# git clone https://codeberg.org/StillDeadcode/radiance.git
+mkdir -p ~/AI/radiance
+git clone https://git.radiance.stilldeadco.de/radiance/radiance-ro.git ~/AI/radiance/repo
+cp -r ~/AI/radiance/repo/deploy/compose ~/AI/radiance/compose && cd ~/AI/radiance/compose
+cp .env.example .env
+nano .env # set RADIANCE_MODELS, RADIANCE_API_KEY, device GIDs
+docker compose -f tp1.yaml up -d # Use tp<n>.yaml for n GPU's
 ```
 
 ### Configure OpenCode
