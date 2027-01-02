@@ -62,7 +62,7 @@ services:
       - "#VAR: hostnames.private.po.ipv4 :VAR#:80:80"
       - "#VAR: hostnames.private.po.ipv4 :VAR#:443:443"
     networks:
-      caddy-private:
+      - caddy-private
     volumes:
       - ./caddy/private/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./caddy/private/configs:/etc/caddy/configs:ro

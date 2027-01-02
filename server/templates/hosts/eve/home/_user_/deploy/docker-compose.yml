@@ -85,7 +85,7 @@ services:
       - "#VAR: hostnames.private.eve.ipv4 :VAR#:80:80"
       - "#VAR: hostnames.private.eve.ipv4 :VAR#:443:443"
     networks:
-      caddy-private:
+      - caddy-private
     volumes:
       - ./caddy/private/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./caddy/private/configs:/etc/caddy/configs:ro
@@ -581,8 +581,8 @@ services:
       USERMAP_UID: "#VAR: ansible_facts['real_user_id'] :VAR#"
       USERMAP_GID: "#VAR: ansible_facts['real_group_id'] :VAR#"
       PAPERLESS_CONSUMER_DELETE_DUPLICATES: "true"
-      PAPERLESS_ENABLE_UPDATE_CHECK: "false"
       PAPERLESS_DBHOST: paperless-db
+      PAPERLESS_ENABLE_UPDATE_CHECK: "false"
       PAPERLESS_FILENAME_FORMAT: "{{created_year}}.{{created_month}}.{{created_day}} - {{correspondent}} - {{title}}"
       PAPERLESS_OCR_LANGUAGE: nld+eng
       PAPERLESS_OCR_LANGUAGES: eng nld
